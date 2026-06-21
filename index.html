@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Storyboard Panel Generator</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <header class="hero">
+      <div>
+        <p class="eyebrow">Web-based storyboard builder</p>
+        <h1>Create a storyboard by choosing panels</h1>
+        <p class="hero-copy">
+          Pick a layout, fill each panel with scene details, and export the full storyboard brief for your video, comic, or pitch.
+        </p>
+      </div>
+      <button id="resetBoard" class="ghost-button" type="button">Reset board</button>
+    </header>
+
+    <main class="app-shell">
+      <aside class="control-panel" aria-label="Storyboard controls">
+        <section class="card">
+          <h2>1. Project details</h2>
+          <label>
+            Story title
+            <input id="storyTitle" type="text" placeholder="Example: Product launch teaser" />
+          </label>
+          <label>
+            Story goal
+            <textarea id="storyGoal" rows="3" placeholder="What should the audience understand or feel?"></textarea>
+          </label>
+          <label>
+            Visual style
+            <select id="visualStyle">
+              <option value="Cinematic realistic">Cinematic realistic</option>
+              <option value="Anime inspired">Anime inspired</option>
+              <option value="Minimal line art">Minimal line art</option>
+              <option value="Watercolor concept art">Watercolor concept art</option>
+              <option value="3D animated">3D animated</option>
+            </select>
+          </label>
+        </section>
+
+        <section class="card">
+          <h2>2. Choose panels</h2>
+          <div class="panel-options" id="panelOptions" role="radiogroup" aria-label="Panel count">
+            <button class="panel-option active" type="button" data-panels="4" aria-pressed="true">4 panels</button>
+            <button class="panel-option" type="button" data-panels="6" aria-pressed="false">6 panels</button>
+            <button class="panel-option" type="button" data-panels="8" aria-pressed="false">8 panels</button>
+            <button class="panel-option" type="button" data-panels="12" aria-pressed="false">12 panels</button>
+          </div>
+          <label>
+            Aspect ratio
+            <select id="aspectRatio">
+              <option value="16:9 widescreen">16:9 widescreen</option>
+              <option value="9:16 vertical">9:16 vertical</option>
+              <option value="1:1 square">1:1 square</option>
+              <option value="4:5 social portrait">4:5 social portrait</option>
+            </select>
+          </label>
+        </section>
+
+        <section class="card actions">
+          <h2>3. Generate</h2>
+          <button id="autoFill" class="primary-button" type="button">Auto-fill sample storyboard</button>
+          <button id="copyPrompt" class="secondary-button" type="button">Copy storyboard prompt</button>
+          <button id="downloadJson" class="secondary-button" type="button">Download JSON</button>
+          <p id="statusMessage" class="status" role="status" aria-live="polite"></p>
+        </section>
+      </aside>
+
+      <section class="workspace" aria-label="Storyboard workspace">
+        <div class="board-header">
+          <div>
+            <p class="eyebrow">Live preview</p>
+            <h2 id="previewTitle">Untitled storyboard</h2>
+          </div>
+          <span id="panelCountBadge" class="badge">4 panels</span>
+        </div>
+
+        <div id="storyboardGrid" class="storyboard-grid"></div>
+
+        <section class="prompt-output">
+          <div class="output-header">
+            <h2>Generated prompt</h2>
+            <span>Updates as you type</span>
+          </div>
+          <pre id="promptPreview"></pre>
+        </section>
+      </section>
+    </main>
+
+    <template id="panelTemplate">
+      <article class="story-panel">
+        <div class="panel-topline">
+          <strong class="panel-number"></strong>
+          <select class="shot-type" aria-label="Shot type">
+            <option>Wide shot</option>
+            <option>Medium shot</option>
+            <option>Close-up</option>
+            <option>Over-the-shoulder</option>
+            <option>Drone shot</option>
+          </select>
+        </div>
+        <label>
+          Scene action
+          <textarea class="scene-action" rows="3" placeholder="Describe what happens in this panel"></textarea>
+        </label>
+        <label>
+          Camera / motion
+          <input class="camera-motion" type="text" placeholder="Example: slow push in, handheld pan" />
+        </label>
+        <label>
+          Dialogue / caption
+          <input class="dialogue" type="text" placeholder="Optional line or caption" />
+        </label>
+      </article>
+    </template>
+
+    <script src="script.js"></script>
+  </body>
+</html>
